@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI 投标助手</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div>
+          <div class="title">AI 投标助手</div>
+          <div class="subtitle">上传招标文件 → 自动生成草稿 → 导出 Word</div>
+        </div>
+        <div class="header-actions">
+          <a class="link" href="/docs" target="_blank" rel="noreferrer">开发者文档</a>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="card">
+          <div class="card-title">1) 上传并异步生成</div>
+          <form id="runForm" class="form">
+            <label class="label">
+              招标文件（PDF/DOCX）
+              <input id="fileInput" type="file" name="file" accept=".pdf,.docx" required />
+            </label>
+
+            <div class="row">
+              <label class="label">
+                Top-K 检索
+                <input id="kInput" type="number" min="0" step="1" value="5" />
+              </label>
+              <label class="label inline">
+                <input id="noOptimize" type="checkbox" />
+                跳过优化建议
+              </label>
+            </div>
+
+            <label class="label">
+              检索过滤（JSON，可选）
+              <textarea id="filtersInput" rows="3" placeholder='例如：{"city":"上海","business":"零售"}'></textarea>
+            </label>
+
+            <label class="label">
+              检索 Query（可选）
+              <input id="queryInput" type="text" placeholder="留空将自动生成" />
+            </label>
+
+            <div class="actions">
+              <button id="runBtn" type="submit" class="btn primary">开始生成</button>
+              <button id="resetBtn" type="button" class="btn">清空结果</button>
+            </div>
+          </form>
+
+          <div class="divider"></div>
+
+          <div class="card-title">2) 任务进度</div>
+          <div class="task">
+            <div class="task-row">
+              <div class="task-id" id="taskId">task: -</div>
+              <div class="badge" id="taskStatus">idle</div>
+            </div>
+            <div class="progress">
+              <div class="bar" id="progressBar" style="width: 0%"></div>
+            </div>
+            <div class="task-msg" id="taskMsg">等待开始</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-title">结果</div>
+
+          <div class="tabs">
+            <button class="tab active" data-tab="proposal">标书草稿</button>
+            <button class="tab" data-tab="analysis">项目分析</button>
+            <button class="tab" data-tab="scoring">评分点</button>
+            <button class="tab" data-tab="cases">相似案例</button>
+            <button class="tab" data-tab="optimization">优化建议</button>
+          </div>
+
+          <div class="panel" id="panel-proposal">
+            <div class="panel-actions">
+              <button id="exportBtn" class="btn primary" disabled>导出 Word（docx）</button>
+            </div>
+            <pre class="output" id="proposalOut">（暂无）</pre>
+          </div>
+
+          <div class="panel hidden" id="panel-analysis">
+            <pre class="output" id="analysisOut">（暂无）</pre>
+          </div>
+
+          <div class="panel hidden" id="panel-scoring">
+            <pre class="output" id="scoringOut">（暂无）</pre>
+          </div>
+
+          <div class="panel hidden" id="panel-cases">
+            <pre class="output" id="casesOut">（暂无）</pre>
+          </div>
+
+          <div class="panel hidden" id="panel-optimization">
+            <pre class="output" id="optOut">（暂无）</pre>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>提示：未配置 OPENAI_API_KEY 时，系统会输出“可编辑基线内容”，仍可完整走通流程。</span>
+      </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+
+
